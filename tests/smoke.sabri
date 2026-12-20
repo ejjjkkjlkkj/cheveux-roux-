@@ -1,0 +1,3 @@
+let valeur = 40 + 2;
+print valeur;
+print "test " + "Sabri";
