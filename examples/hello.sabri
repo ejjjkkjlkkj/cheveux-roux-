@@ -1,0 +1,5 @@
+// Premier programme Sabri
+let nom = "Sabri";
+print "Bonjour " + nom;
+let calcul = 6 * 7;
+print calcul;
