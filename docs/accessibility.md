@@ -1,17 +1,22 @@
-# Contrat d’accessibilité Sabri
+# Contrat d'accessibilité Sabri
 
-L’accessibilité fait partie du contrat du langage, de ses outils et de ses diagnostics.
+## Principes obligatoires
+1. **CLI d'abord** : toutes les commandes sont utilisables au clavier, sans souris obligatoire.
+2. **Sortie textuelle** : résultats et diagnostics sont du texte standard/stderr, sans interface graphique imposée.
+3. **Pas de dépendance OCR** : l'accès au langage ne repose pas sur la reconnaissance d'image.
+4. **Messages explicites** : les erreurs doivent nommer la cause et le symbole concerné dès que possible.
+5. **Comportement déterministe** : même entrée et même version doivent produire le même résultat.
+6. **Aucune télémétrie** : le moteur local ne transmet aucun contenu.
+7. **Pas de dépendance cloud** : édition, compilation et exécution de base doivent fonctionner localement.
 
-## Exigences
-
-- Toutes les commandes CLI fonctionnent au clavier et dans un terminal accessible.
-- Les erreurs sont du texte structuré, stables et localisables (fichier, ligne, colonne).
-- Aucun résultat essentiel n'est transmis uniquement par couleur, icône ou animation.
-- Les sorties évitent les mises en page ASCII complexes et restent lisibles avec NVDA, JAWS, Narrator et Orca.
-- Les outils interactifs devront exposer rôles, noms, états, relations et changements de focus via les API natives de la plateforme.
-- Le serveur de langage devra fournir symboles, diagnostics, complétion et navigation sous forme structurée, sans OCR.
-- Les tests automatisés couvriront la stabilité des diagnostics et le fonctionnement sans souris.
+## Ergonomie cible
+- Messages d'erreur avec fichier, ligne, colonne, extrait et suggestion.
+- Options CLI stables : aide, version, vérification syntaxique, exécution et sortie machine.
+- Documentation compatible lecteurs d'écran, titres structurés et exemples copiables.
+- Diagnostics accessibles aux outils d'édition et lecteurs d'écran.
+- LSP avec navigation clavier, symboles, diagnostics et complétion sémantique.
+- Tests automatisés de stdout/stderr et des codes de sortie.
+- Aucun statut communiqué uniquement par couleur, animation ou son.
 
 ## Validation
-
-Une compatibilité annoncée exige des essais documentés avec versions, système, lecteur d’écran, étapes et résultats. Une compilation réussie ne prouve pas à elle seule l’accessibilité.
+Ce contrat est une cible d'ingénierie, pas une preuve de compatibilité NVDA/JAWS. Toute validation avec NVDA, JAWS, Narrator et Orca doit documenter versions, environnement, scénario et résultat PASS/FAIL. Une exécution en CI ne constitue pas une validation physique de lecteur d'écran.
