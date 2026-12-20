@@ -1,0 +1,12 @@
+[package]
+name = "sabri"
+version = "0.1.0"
+edition = "2024"
+description = "Sabri: accessible, self-contained object-oriented programming language"
+license = "MIT"
+
+[[bin]]
+name = "sabri"
+path = "src/main.rs"
+
+[dependencies]
