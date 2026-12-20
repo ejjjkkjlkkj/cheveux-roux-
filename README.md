@@ -1,45 +1,35 @@
 # Sabri
 
-Sabri est un langage de programmation en construction, orienté objet et pensé pour être utilisable par tous, avec une accessibilité native pour les personnes aveugles et malvoyantes.
+Sabri est un langage de programmation orienté objet en cours de construction, avec une priorité forte donnée à l'accessibilité clavier et aux lecteurs d'écran.
 
-## Autonomie du projet
-
-Le compilateur/interpréteur est écrit en Rust. Le projet ne dépend d'aucune bibliothèque Rust externe à l'exécution ni d'aucun service cloud. Rust/Cargo sont requis pour construire le binaire. L'objectif à terme est une chaîne d'outils autonome, distribuable hors ligne.
-
-## État réel — version 0.1
-
-- [x] Dépôt Cargo sans dépendance externe.
-- [x] Lexer et analyseur syntaxique initiaux.
-- [x] Variables, entiers, textes, booléens, calculs et affichage.
-- [x] Première syntaxe de déclaration de classe.
-- [x] Exemple exécutable et pipeline GitHub Actions.
-- [ ] Système objet complet : instances, champs, méthodes et polymorphisme.
-- [ ] Système de types statique et diagnostics fichier/ligne/colonne.
-- [ ] Bibliothèque standard, modules, gestion des erreurs et tests unitaires.
-- [ ] Serveur LSP et intégration IDE accessible.
-- [ ] Validation réelle NVDA, JAWS, Narrator et Orca.
-
-**Important :** cette version est un prototype interprété. La syntaxe de classe est reconnue, mais les méthodes et instances ne sont pas encore opérationnelles. Ne pas présenter ces fonctions comme livrées.
+## État actuel — 0.2.0
+- Interpréteur Rust sans dépendance Rust externe.
+- Variables, entiers, textes, booléens et opérations arithmétiques.
+- Classes, instances, constructeur `init`, attributs, appels de méthodes et `self`.
+- Diagnostics textuels et codes de sortie non nuls pour les erreurs d'exécution.
+- Exemples et CI GitHub Actions.
 
 ## Exemple
-
 ```sabri
-let nom = "Sabri";
-print "Bonjour " + nom;
-print 6 * 7;
+class Personne {
+    fn init(nom) { self.nom = nom; }
+    fn saluer() { return "Bonjour " + self.nom; }
+}
+let personne = new Personne("Sabri");
+print personne.saluer();
 ```
 
-Exécuter :
-
+## Compiler et exécuter
+Installer Rust stable, puis :
 ```sh
+cargo build --release
 cargo run -- examples/hello.sabri
+cargo run -- examples/objects.sabri
 ```
+Le langage n'a aucune dépendance Rust externe à l'exécution. La compilation requiert Rust ; aucun service cloud n'est requis.
 
 ## Accessibilité
+Voir [le contrat d'accessibilité](docs/accessibility.md). L'interface actuelle est une CLI textuelle et clavier. La compatibilité réelle avec NVDA, JAWS, Narrator et Orca n'est pas encore certifiée.
 
-L'interface en ligne de commande est conçue pour être pilotable au clavier et produire du texte linéaire. Le contrat d'accessibilité complet est décrit dans [docs/accessibility.md](docs/accessibility.md). Une compatibilité lecteur d'écran ne sera annoncée qu'après validation sur les environnements concernés.
-
-## Documentation
-
-- [Spécification du langage](docs/language-spec.md)
-- [Contrat d'accessibilité](docs/accessibility.md)
+## Limites honnêtes
+Sabri n'est pas encore un langage complet ni un compilateur autonome distribué. Il manque notamment les conditions, boucles, fonctions de premier niveau, modules, héritage, interfaces, système de types statique, gestion d'erreurs structurée, débogueur, LSP, tests de conformité étendus et binaires publiés. Le statut CI doit être vérifié avant toute déclaration de build validé.
