@@ -1,0 +1,14 @@
+class Personne {
+    fn init(nom) {
+        self.nom = nom;
+    }
+
+    fn saluer() {
+        return "Bonjour " + self.nom;
+    }
+}
+
+let personne = new Personne("Sabri");
+print personne.saluer();
+personne.nom = "Sabri accessible";
+print personne.nom;
