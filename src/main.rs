@@ -352,3 +352,61 @@ fn main() {
         .and_then(|program| Vm { variables: Vec::new(), classes: Vec::new() }.execute(&program).map(|_| ()));
     if let Err(error) = result { eprintln!("Erreur Sabri : {error}"); process::exit(1); }
 }
+
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn run(source: &str) -> Result<Vm, String> {
+        let tokens = lex(source)?;
+        let program = Parser { tokens, position: 0 }.program()?;
+        let mut vm = Vm { variables: Vec::new(), classes: Vec::new() };
+        vm.execute(&program)?;
+        Ok(vm)
+    }
+
+    #[test]
+    fn arithmetic_and_text_are_evaluated() {
+        let vm = run("let total = 6 * 7; let message = \"Sab\" + \"ri\";").unwrap();
+        assert!(matches!(vm.get("total"), Ok(Value::Integer(42))));
+        assert!(matches!(vm.get("message"), Ok(Value::Text(value)) if value == "Sabri"));
+    }
+
+    #[test]
+    fn object_constructor_fields_and_methods_work() {
+        let vm = run(r#"
+            class Personne {
+                fn init(nom) { self.nom = nom; }
+                fn saluer() { return "Bonjour " + self.nom; }
+            }
+            let p = new Personne("Sabri");
+            let message = p.saluer();
+            p.nom = "Sabri accessible";
+        "#).unwrap();
+        assert!(matches!(vm.get("message"), Ok(Value::Text(value)) if value == "Bonjour Sabri"));
+        let object = vm.get("p").unwrap();
+        if let Value::Object(object) = object {
+            assert!(matches!(object.borrow().fields.iter().find(|(name, _)| name == "nom"), Some((_, Value::Text(value))) if value == "Sabri accessible"));
+        } else {
+            panic!("p doit être un objet");
+        }
+    }
+
+    #[test]
+    fn division_by_zero_is_reported() {
+        let result = run("let valeur = 10 / 0;");
+        assert!(matches!(result, Err(message) if message == "Division par zéro"));
+    }
+
+    #[test]
+    fn unknown_class_is_reported() {
+        let result = run("let objet = new Absente();");
+        assert!(matches!(result, Err(message) if message == "Classe inconnue : Absente"));
+    }
+
+    #[test]
+    fn unterminated_string_is_reported() {
+        assert!(matches!(lex("print \"incomplet;"), Err(message) if message == "Chaîne non terminée"));
+    }
+}
